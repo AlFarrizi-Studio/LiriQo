@@ -14,6 +14,7 @@
   <a href="https://api.liriqo-alfarrizi.my.id/v1"><img alt="API v1" src="https://img.shields.io/badge/API-v1-0ea5e9?style=for-the-badge" /></a>
   <a href="#providers"><img alt="10 Providers" src="https://img.shields.io/badge/Providers-10-22c55e?style=for-the-badge" /></a>
   <a href="lyrics-parser/README.md"><img alt="Client Parser 1.2.0" src="https://img.shields.io/badge/Client_Parser-1.2.0-f59e0b?style=for-the-badge" /></a>
+  <a href="TERMS_OF_SERVICE.md"><img alt="Terms of Service" src="https://img.shields.io/badge/Service_Policy-Terms_of_Service-7c3aed?style=for-the-badge" /></a>
 </p>
 <p>
   <a href="https://github.com/AlFarrizi-Studio/LiriQo/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AlFarrizi-Studio/LiriQo?style=flat-square&logo=github&label=release" /></a>
@@ -27,6 +28,7 @@
   <a href="#providers">🎼 Providers</a> ·
   <a href="#api-reference">📡 API Reference</a> ·
   <a href="#lyrics-parser">🧩 Parser</a> ·
+  <a href="TERMS_OF_SERVICE.md">📜 Terms of Service</a> ·
   <a href="#star-history">⭐ Star History</a>
 </strong></p>
 
@@ -39,9 +41,16 @@
 >
 > The official LiriQo uptime monitoring page is now **[status.liriqo-alfarrizi.my.id](https://status.liriqo-alfarrizi.my.id/)**.
 >
-> The previous monitoring dashboard at **[api-liriqo.web.app](https://api-liriqo.web.app/)** will be **temporarily shut down until early December 2026**. Please update your bookmarks and monitoring links to the new status website.
+> The previous monitoring dashboard at **[api-liriqo.web.app](https://api-liriqo.web.app/)** was scheduled for temporary shutdown until early December 2026. Please use the new official status website for current monitoring information.
 >
 > **The LiriQo API endpoint is not changing.** Continue using [`https://api.liriqo-alfarrizi.my.id/v1`](https://api.liriqo-alfarrizi.my.id/v1) for API requests.
+
+> [!CAUTION]
+> **📜 Mandatory API Client Headers — Effective January 7, 2027**
+>
+> Starting **January 7, 2027**, every request sent to the LiriQo API must include both a valid `User-Agent` and a valid `X-Client-ID` header. Requests that do not meet this requirement may trigger **automatic, permanent IP blocking**. No IP-unblock request, appeal, reconsideration, or blacklist-removal request will be accepted under this policy, whether the omission was intentional or accidental.
+>
+> Developers must update and test their integrations before the enforcement date. Read the complete **[LiriQo Terms of Service](TERMS_OF_SERVICE.md)** for requirements, examples, prohibited activities, and enforcement details.
 
 ## ✨ Overview
 
@@ -69,9 +78,10 @@ LiriQo brings lyrics from multiple music sources together through a single, deve
 | [🚀 Quick start](#quick-start) | [🧩 Lyrics parser](#lyrics-parser) |
 | [🎼 Providers](#providers) | [🔄 How LiriQo works](#how-liriqo-works) |
 | [🏆 Sync levels](#sync-levels) | [💡 Usage guidelines](#usage-guidelines) |
-| [📡 API reference](#api-reference) | [🔗 Project links](#project-links) |
-| [🎶 Lyrics inputs](#lyrics-inputs) | [📢 Releases](https://github.com/AlFarrizi-Studio/LiriQo/releases) |
-| [🚨 Errors & retries](#errors-and-retries) | [🙌 Credits](#credits) · [📄 License](#license) · [⭐ Star History](#star-history) |
+| [📡 API reference](#api-reference) | [📜 Terms of Service](TERMS_OF_SERVICE.md) |
+| [🎶 Lyrics inputs](#lyrics-inputs) | [🔗 Project links](#project-links) |
+| [🚨 Errors & retries](#errors-and-retries) | [📢 Releases](https://github.com/AlFarrizi-Studio/LiriQo/releases) |
+| [🙌 Credits](#credits) · [📄 License](#license) · [⭐ Star History](#star-history) | |
 
 ## 📡 Service status and uptime monitoring
 
@@ -82,17 +92,62 @@ Use the **official LiriQo Status Dashboard** to check the service's published av
 | Resource | Status / purpose |
 | --- | --- |
 | 📡 **Status dashboard** | [status.liriqo-alfarrizi.my.id](https://status.liriqo-alfarrizi.my.id/) — official status, uptime monitoring, provider stats, analytics, and request log |
-| ⚠️ **Previous monitoring website** | [api-liriqo.web.app](https://api-liriqo.web.app/) — scheduled for temporary shutdown until early December 2026 |
+| ⚠️ **Previous monitoring website** | [api-liriqo.web.app](https://api-liriqo.web.app/) — previously scheduled for temporary shutdown until early December 2026 |
 | 🌐 **LiriQo API** | [api.liriqo-alfarrizi.my.id/v1](https://api.liriqo-alfarrizi.my.id/v1) — existing API base URL, unchanged |
 
 > [!NOTE]
-> **UPD-003 (November 12, 2026):** This change concerns the **monitoring website**, not the lyrics API itself. The previous dashboard's exact reopening date has not been announced. For status updates, use the new official domain.
+> **UPD-003 (November 12, 2026):** This change concerns the **monitoring website**, not the lyrics API itself. The previous dashboard's exact reopening date has not been announced. Use the new official domain for current status updates.
 
 For release announcements, see [LiriQo GitHub Releases](https://github.com/AlFarrizi-Studio/LiriQo/releases).
+
+## 📜 Terms of Service and API usage policy
+
+Use of the hosted LiriQo API is subject to the **[LiriQo Terms of Service](TERMS_OF_SERVICE.md)**. The Terms explain the rules for developers, application owners, automated clients, and anyone sending requests to the public API.
+
+### Mandatory headers from January 7, 2027
+
+Every request to the API must include both of the following headers from **January 7, 2027** onward:
+
+| Header | Requirement |
+| --- | --- |
+| `User-Agent` | Must be present, non-empty, and truthful. Native/server clients should identify the application and version, where practical. Browsers automatically generate this header; browser JavaScript generally cannot override it. |
+| `X-Client-ID` | Must be present, non-empty, and stable for the relevant client integration or installation. Do not generate a new value for every request or rotate it to evade restrictions. |
+
+Example:
+
+```http
+GET /v1/health HTTP/1.1
+Host: api.liriqo-alfarrizi.my.id
+User-Agent: YourApplication/1.0.0
+X-Client-ID: your-stable-client-installation-id
+```
+
+**Important:** Both headers are required together. Sending only one header is not sufficient. The `X-Client-ID` is an identifier, not an API key, password, or authentication credential. Do not put secrets or sensitive personal information in it.
+
+### Enforcement and IP blocking
+
+Starting **January 7, 2027**, requests that arrive without both required headers, or with values that fail basic validation, are subject to automatic, permanent IP blocking. Under this policy, LiriQo will not accept IP-unblock requests, appeals, reconsideration requests, or blacklist-removal requests. This applies whether the missing or invalid headers result from intentional behavior, an outdated application, a deployment mistake, or another configuration error.
+
+Developers are responsible for updating and testing every component that sends or forwards API requests, including backends, proxies, workers, scheduled jobs, browser extensions, and mobile or desktop clients. Shared or dynamic IP networks may affect other users, so ensure every client behind your infrastructure follows the requirements.
+
+### Other important usage rules
+
+- Use the API only for lawful and legitimate application features.
+- Do not operate spambots, request floods, uncontrolled polling, or unnecessary parallel duplicate lookups.
+- Do not bypass rate limits, IP restrictions, client identification, or other protective controls.
+- Respect `429` responses and the `Retry-After` header when provided. Use bounded retries with backoff for temporary failures.
+- Preserve available upstream source attribution and respect applicable third-party rights.
+- Do not assume that public access means unlimited traffic or guaranteed availability.
+
+> [!WARNING]
+> The summary above is provided for convenience and does not replace the full policy. **Read [TERMS_OF_SERVICE.md](TERMS_OF_SERVICE.md)** before integrating the API. If this README summary and the full Terms differ, consult the full Terms and official release announcements for the applicable policy.
 
 ## 🚀 Quick start
 
 **🌐 Public API base URL:** [`https://api.liriqo-alfarrizi.my.id/v1`](https://api.liriqo-alfarrizi.my.id/v1)
+
+> [!IMPORTANT]
+> The examples below include the required client-identification headers. From **January 7, 2027**, every request must include both `User-Agent` and `X-Client-ID`. Keep the `X-Client-ID` stable for your application or installation. Replace the example values with identifiers for your own client.
 
 > [!TIP]
 > Standard public requests do not require an API key. If you receive `429`, follow the `Retry-After` header when available.
@@ -102,22 +157,41 @@ For release announcements, see [LiriQo GitHub Releases](https://github.com/AlFar
 Fetch normalized lyrics and all returned provider candidates:
 
 ```sh
-curl "https://api.liriqo-alfarrizi.my.id/v1/lyrics?v=HaEYUJ2aRHs"
+curl "https://api.liriqo-alfarrizi.my.id/v1/lyrics?v=HaEYUJ2aRHs" \
+  -H "User-Agent: YourApplication/1.0.0" \
+  -H "X-Client-ID: your-stable-client-installation-id"
 ```
 
 Search by title and artist, or pass explicit metadata:
 
 ```sh
-curl --get "https://api.liriqo-alfarrizi.my.id/v1/lyrics" --data-urlencode "Q=Dynamite BTS"
-curl --get "https://api.liriqo-alfarrizi.my.id/v1/lyrics" --data-urlencode "title=Dynamite" --data-urlencode "artist=BTS" --data-urlencode "duration=199"
+curl --get "https://api.liriqo-alfarrizi.my.id/v1/lyrics" \
+  -H "User-Agent: YourApplication/1.0.0" \
+  -H "X-Client-ID: your-stable-client-installation-id" \
+  --data-urlencode "Q=Dynamite BTS"
+
+curl --get "https://api.liriqo-alfarrizi.my.id/v1/lyrics" \
+  -H "User-Agent: YourApplication/1.0.0" \
+  -H "X-Client-ID: your-stable-client-installation-id" \
+  --data-urlencode "title=Dynamite" \
+  --data-urlencode "artist=BTS" \
+  --data-urlencode "duration=199"
 ```
 
 Request a specific output format using a video ID:
 
 ```sh
-curl "https://api.liriqo-alfarrizi.my.id/v1/lrc?v=HaEYUJ2aRHs"
-curl "https://api.liriqo-alfarrizi.my.id/v1/plain?v=HaEYUJ2aRHs"
-curl "https://api.liriqo-alfarrizi.my.id/v1/ttml?v=HaEYUJ2aRHs"
+curl "https://api.liriqo-alfarrizi.my.id/v1/lrc?v=HaEYUJ2aRHs" \
+  -H "User-Agent: YourApplication/1.0.0" \
+  -H "X-Client-ID: your-stable-client-installation-id"
+
+curl "https://api.liriqo-alfarrizi.my.id/v1/plain?v=HaEYUJ2aRHs" \
+  -H "User-Agent: YourApplication/1.0.0" \
+  -H "X-Client-ID: your-stable-client-installation-id"
+
+curl "https://api.liriqo-alfarrizi.my.id/v1/ttml?v=HaEYUJ2aRHs" \
+  -H "User-Agent: YourApplication/1.0.0" \
+  -H "X-Client-ID: your-stable-client-installation-id"
 ```
 
 ### 🟨 JavaScript
@@ -126,7 +200,15 @@ curl "https://api.liriqo-alfarrizi.my.id/v1/ttml?v=HaEYUJ2aRHs"
 const url = new URL('https://api.liriqo-alfarrizi.my.id/v1/lyrics');
 url.searchParams.set('v', 'HaEYUJ2aRHs');
 
-const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+const response = await fetch(url, {
+  signal: AbortSignal.timeout(30000),
+  headers: {
+    // In a browser, User-Agent is automatically supplied by the browser
+    // and cannot normally be overridden by page JavaScript.
+    'X-Client-ID': 'your-stable-client-installation-id',
+  },
+});
+
 if (!response.ok) throw new Error(`LiriQo HTTP ${response.status}`);
 
 const data = await response.json();
@@ -141,6 +223,27 @@ for (const line of primary?.timed ?? []) {
   }
 }
 ```
+
+For server-side JavaScript, explicitly set both headers:
+
+```js
+const url = new URL('https://api.liriqo-alfarrizi.my.id/v1/lyrics');
+url.searchParams.set('v', 'HaEYUJ2aRHs');
+
+const response = await fetch(url, {
+  signal: AbortSignal.timeout(30000),
+  headers: {
+    'User-Agent': 'YourApplication/1.0.0',
+    'X-Client-ID': 'your-stable-client-installation-id',
+  },
+});
+
+if (!response.ok) throw new Error(`LiriQo HTTP ${response.status}`);
+const data = await response.json();
+```
+
+> [!NOTE]
+> Browsers control the `User-Agent` header and generally prevent web-page JavaScript from setting or overriding it. A browser request should retain the browser-generated `User-Agent` and include `X-Client-ID`. For server-side requests, set both headers explicitly. Verify that any proxy, gateway, worker, or backend forwards the headers to LiriQo. See [Terms of Service §4](TERMS_OF_SERVICE.md#4-mandatory-client-identification-headers) for details.
 
 Use embedded `timed[].words` first, with top-level `words[line.id]` as a compatibility fallback. A missing word array means that line must be rendered without word-level highlighting.
 
@@ -191,7 +294,7 @@ For synchronized karaoke effects, use the `/lyrics` JSON response so your app ca
 
 **Base URL:** `https://api.liriqo-alfarrizi.my.id/v1`
 
-The following endpoints are intended for client integrations. All paths are relative to the base URL.
+The following endpoints are intended for client integrations. All paths are relative to the base URL. From **January 7, 2027**, every request to every endpoint must include both mandatory client-identification headers described in the [Terms of Service](TERMS_OF_SERVICE.md).
 
 | Endpoint | Response | Purpose |
 | --- | --- | --- |
@@ -220,9 +323,20 @@ These parameters apply to **`/lyrics`**; other endpoints can accept a smaller su
 | `full` | `1` | Completeness-first mode: wait for all eligible providers within the global deadline. |
 
 ```sh
-curl --get "https://api.liriqo-alfarrizi.my.id/v1/lyrics" --data-urlencode "isrc=QM7282022872"
-curl --get "https://api.liriqo-alfarrizi.my.id/v1/lyrics" --data-urlencode "url=https://open.spotify.com/track/3a1lNhkSLSkpJE4MSHpDu9"
-curl --get "https://api.liriqo-alfarrizi.my.id/v1/search" --data-urlencode "Q=Dynamite BTS"
+curl --get "https://api.liriqo-alfarrizi.my.id/v1/lyrics" \
+  -H "User-Agent: YourApplication/1.0.0" \
+  -H "X-Client-ID: your-stable-client-installation-id" \
+  --data-urlencode "isrc=QM7282022872"
+
+curl --get "https://api.liriqo-alfarrizi.my.id/v1/lyrics" \
+  -H "User-Agent: YourApplication/1.0.0" \
+  -H "X-Client-ID: your-stable-client-installation-id" \
+  --data-urlencode "url=https://open.spotify.com/track/3a1lNhkSLSkpJE4MSHpDu9"
+
+curl --get "https://api.liriqo-alfarrizi.my.id/v1/search" \
+  -H "User-Agent: YourApplication/1.0.0" \
+  -H "X-Client-ID: your-stable-client-installation-id" \
+  --data-urlencode "Q=Dynamite BTS"
 ```
 
 > [!TIP]
@@ -337,6 +451,9 @@ Raw `yrc`/`richsync` are accepted by the client parser when provided, but a resp
 
 The [client parser documentation](lyrics-parser/README.md) covers the complete API. It supports all eleven adapter IDs and can also parse an already-fetched response offline.
 
+> [!IMPORTANT]
+> The parser example below demonstrates result parsing and rendering. Before the January 7, 2027 enforcement date, verify that the parser's network transport sends both required headers on every API request. Do not assume that importing the parser automatically configures `User-Agent` or `X-Client-ID`; consult the [parser documentation](lyrics-parser/README.md) for the supported request configuration, or route requests through a backend that adds the required headers.
+
 ```js
 import { getLiriQoLyrics, ApiError } from './lyrics-parser/src/index.js';
 
@@ -400,7 +517,9 @@ Whether you're building a music player, browser extension, or companion lyrics d
 - 🎤 **Check the sync level:** Enable karaoke word highlighting only when native word data exists. Line-only or plain text needs a different display style.
 - 🔁 **Handle unavailable results:** A missing lyric is different from an HTTP error; offer an alternate search or a plain-text fallback.
 - ⏳ **Retry responsibly:** Honor `Retry-After` and use backoff for temporary errors instead of rapid repeat requests.
+- 🪪 **Identify your client:** From January 7, 2027, send both `User-Agent` and a stable `X-Client-ID` with every API request. For browser clients, retain the browser-generated `User-Agent` and send `X-Client-ID`.
 - 📝 **Keep attribution:** Display available source and provider information in your app when applicable.
+- 📜 **Follow the service policy:** Read and comply with the [Terms of Service](TERMS_OF_SERVICE.md), including its permanent IP-blocking policy for non-compliant requests after the enforcement date.
 
 > [!NOTE]
 > Public access is designed for reasonable application use. Availability and usage limits may change over time.
@@ -411,12 +530,13 @@ Whether you're building a music player, browser extension, or companion lyrics d
 | --- | --- |
 | 🌐 **API** | [LiriQo v1](https://api.liriqo-alfarrizi.my.id/v1) |
 | 📡 **Official uptime status** | [LiriQo Status Dashboard](https://status.liriqo-alfarrizi.my.id/) |
-| ⚠️ **Previous monitoring dashboard** | [api-liriqo.web.app](https://api-liriqo.web.app/) — temporarily shutting down until early December 2026 |
+| ⚠️ **Previous monitoring dashboard** | [api-liriqo.web.app](https://api-liriqo.web.app/) — legacy monitoring website |
+| 📜 **Terms of Service** | [TERMS_OF_SERVICE.md](TERMS_OF_SERVICE.md) — official hosted API usage rules |
 | 🧩 **Client parser** | [Parser documentation](lyrics-parser/README.md) |
 | 📢 **Releases** | [GitHub Releases](https://github.com/AlFarrizi-Studio/LiriQo/releases) |
 | 🐛 **Issues & feedback** | [GitHub Issues](https://github.com/AlFarrizi-Studio/LiriQo/issues) |
 
-Contributions, bug reports, and integration feedback are welcome via GitHub Issues.
+Contributions, bug reports, and integration feedback are welcome via GitHub Issues. Please do not use GitHub Issues to request removal of an IP block imposed under the no-appeal enforcement policy described in the Terms of Service.
 
 ## 🙌 Credits
 
@@ -431,7 +551,7 @@ Contributions, bug reports, and integration feedback are welcome via GitHub Issu
 
 ## 📄 License
 
-The client parser package declares **MIT**. Vendored dependencies retain their respective licenses. This local snapshot does not include a root `LICENSE` file; do not treat package metadata as a replacement for the repository's license text or upstream terms.
+The repository includes a root `LICENSE` file; consult that file for the repository's licensing terms. The client parser package also declares **MIT**. Vendored dependencies retain their respective licenses and notices. Do not treat package metadata as a replacement for the repository's root license text or upstream terms.
 
 ## ⭐ Star History
 
@@ -456,6 +576,6 @@ Follow the repository's growth on GitHub. If LiriQo helps your project, consider
 <div align="center">
 
 <p><strong>Made for developers building better lyric experiences. 🎶</strong></p>
-<p><a href="https://api.liriqo-alfarrizi.my.id/v1">🌐 API</a> · <a href="https://status.liriqo-alfarrizi.my.id/">📡 Status Dashboard</a> · <a href="https://github.com/AlFarrizi-Studio/LiriQo/issues">🐛 Report an issue</a> · <a href="#top">⬆️ Back to top</a></p>
+<p><a href="https://api.liriqo-alfarrizi.my.id/v1">🌐 API</a> · <a href="https://status.liriqo-alfarrizi.my.id/">📡 Status Dashboard</a> · <a href="TERMS_OF_SERVICE.md">📜 Terms of Service</a> · <a href="https://github.com/AlFarrizi-Studio/LiriQo/issues">🐛 Report an issue</a> · <a href="#top">⬆️ Back to top</a></p>
 
 </div>
