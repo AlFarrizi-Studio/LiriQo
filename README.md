@@ -36,15 +36,6 @@
 
 ---
 
-> [!IMPORTANT]
-> **📢 UPD-003 · Status Dashboard Migration — November 12, 2026**
->
-> The official LiriQo uptime monitoring page is now **[status.liriqo-alfarrizi.my.id](https://status.liriqo-alfarrizi.my.id/)**.
->
-> The previous monitoring dashboard at **[api-liriqo.web.app](https://api-liriqo.web.app/)** was scheduled for temporary shutdown until early December 2026. Please use the new official status website for current monitoring information.
->
-> **The LiriQo API endpoint is not changing.** Continue using [`https://api.liriqo-alfarrizi.my.id/v1`](https://api.liriqo-alfarrizi.my.id/v1) for API requests.
-
 > [!CAUTION]
 > **📜 Mandatory API Client Headers — Effective January 7, 2027**
 >
@@ -94,9 +85,6 @@ Use the **official LiriQo Status Dashboard** to check the service's published av
 | 📡 **Status dashboard** | [status.liriqo-alfarrizi.my.id](https://status.liriqo-alfarrizi.my.id/) — official status, uptime monitoring, provider stats, analytics, and request log |
 | ⚠️ **Previous monitoring website** | [api-liriqo.web.app](https://api-liriqo.web.app/) — previously scheduled for temporary shutdown until early December 2026 |
 | 🌐 **LiriQo API** | [api.liriqo-alfarrizi.my.id/v1](https://api.liriqo-alfarrizi.my.id/v1) — existing API base URL, unchanged |
-
-> [!NOTE]
-> **UPD-003 (November 12, 2026):** This change concerns the **monitoring website**, not the lyrics API itself. The previous dashboard's exact reopening date has not been announced. Use the new official domain for current status updates.
 
 For release announcements, see [LiriQo GitHub Releases](https://github.com/AlFarrizi-Studio/LiriQo/releases).
 
