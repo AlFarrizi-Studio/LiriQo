@@ -1,6 +1,6 @@
 # LiriQo API — Terms of Service
 
-**Last updated:** December 4, 2026  
+**Last updated:** December 5, 2026  
 **General Terms effective date:** December 4, 2026  
 **Mandatory Client Header Enforcement date:** January 7, 2027  
 **Service:** LiriQo Public Lyrics API  
@@ -14,7 +14,9 @@ Please read these Terms before integrating or continuing to use the API. By acce
 > [!IMPORTANT]
 > **Mandatory client headers — January 7, 2027**
 >
-> From **January 7, 2027**, every API request must arrive with both a valid `User-Agent` and a valid `X-Client-ID` header. A request missing either header, or carrying a value that fails the Service's basic validity checks, will be subject to automatic, permanent IP blocking. **No IP-unblock request, appeal, reconsideration, or blacklist-removal request will be accepted**, whether the omission was intentional or accidental. There is no guaranteed warning before enforcement.
+> From **January 7, 2027**, every API request must include both a valid `User-Agent` and a valid `X-Client-ID` header. Requests with missing, empty, or invalid required headers may be rejected as **unauthorized or invalid requests**. A missing or incorrectly typed header alone does **not** automatically result in a permanent IP ban.
+>
+> Permanent IP bans remain available for serious abuse, such as spambot activity, request flooding, malicious traffic, or deliberate attempts to bypass Service protections. Permanent IP bans are final and are not eligible for appeal, unban, reconsideration, or blacklist removal.
 
 ---
 
@@ -51,7 +53,7 @@ For clarity, the following terms have these meanings throughout this document:
 
 3.3. **Before January 7, 2027:** developers and operators should update, test, and deploy their Clients so that both required headers are present on every API request. The period before enforcement is provided to allow integrations to be updated; it is not permission to disregard the requirement after the enforcement date.
 
-3.4. **On and after January 7, 2027:** requests that do not satisfy the mandatory header requirement are subject to the permanent IP-blocking policy in Section 8. No additional grace period is promised.
+3.4. **On and after January 7, 2027:** requests that do not satisfy the mandatory header requirement may be rejected as unauthorized or invalid requests. Missing, empty, or incorrectly formatted headers alone do not automatically result in a permanent IP ban. Permanent IP bans remain reserved for serious abuse and deliberate attempts to bypass Service protections, as described in Section 8.
 
 3.5. Do not rely on old code samples, cached documentation, tutorials, or third-party examples that omit these headers. The mandatory-header policy in these Terms takes priority over older integration examples once enforcement begins.
 
@@ -171,7 +173,7 @@ Public availability does not mean unlimited capacity, unrestricted scraping perm
 
 You must not directly or indirectly do any of the following, and you must not help another person or system do them:
 
-1. Send requests without both mandatory headers after the enforcement date, or deliberately use empty, malformed, misleading, or deceptive header values.
+1. Deliberately submit deceptive or falsified client-identification values, impersonate another Client, or manipulate headers to evade identification or protective controls. An accidental omission, typo, or malformed header is handled as an unauthorized or invalid request under Section 8 and is not, by itself, grounds for a permanent IP ban.
 2. Use a false `User-Agent`, impersonate another Client, copy another application's `X-Client-ID`, or misrepresent where requests originate.
 3. Generate excessive, abusive, repetitive, unnecessary, or uncontrolled traffic.
 4. Run aggressive polling loops, uncontrolled retry loops, or parallel duplicate lookups that create avoidable load.
@@ -206,56 +208,56 @@ The examples above are not exhaustive. Conduct that threatens the security, avai
 
 7.8. The Service may use upstream providers whose own availability, access rules, and response limits affect the result. You must not attempt to defeat upstream restrictions through the LiriQo API.
 
-## 8. Enforcement and Permanent IP Blocking
+## 8. Request Rejection, Abuse Enforcement, and Permanent IP Blocking
 
-This section describes the mandatory-header enforcement policy that begins on **January 7, 2027**.
+This section distinguishes ordinary client-identification errors from serious activity that may justify a permanent IP ban.
 
-### 8.1. Automatic blocking for missing or invalid headers
+### 8.1. Missing or invalid mandatory headers
 
-On and after the enforcement date, a request that reaches the API without **both** required headers, or with values that fail the Service's basic validity checks, is a violation of these Terms. When such a violation is detected, the source IP address may be automatically and permanently blocked from accessing the LiriQo API.
+Starting **January 7, 2027**, every request must contain both required headers described in Section 4. If either header is missing, empty, malformed, or otherwise fails basic validation, the affected request may be rejected as an **unauthorized or invalid request**. The API may return an appropriate client-error response according to its implementation.
 
-The policy applies even if only one header is missing. It is not enough to provide `User-Agent` without `X-Client-ID`, or `X-Client-ID` without `User-Agent`.
+A missing header, an accidental typo, an outdated client, or a configuration mistake does **not**, by itself, automatically cause a permanent IP ban. The Client should correct its configuration and send a properly formed request. Clients should not repeatedly resend an unchanged invalid request; they should fix the underlying issue first.
 
-### 8.2. Permanent status
+### 8.2. Circumstances that may result in a permanent IP ban
 
-An IP address blocked under the mandatory-header policy is treated as **permanently banned**. The block is not a temporary rate limit and is not intended to expire automatically.
+Permanent IP blocking remains an enforcement measure for serious or repeated abuse that threatens the security, availability, integrity, or operation of the Service. Examples include, but are not limited to:
 
-### 8.3. No appeals or IP-unblock requests
+- Operating spambots or malicious automated traffic.
+- Request flooding, deliberate overload attempts, or sustained abusive traffic.
+- Deliberately bypassing rate limits, access restrictions, or other protective controls.
+- Intentionally spoofing or falsifying client identity to conceal abusive activity or evade enforcement.
+- Continuing prohibited activity through alternate Client IDs, proxies, VPNs, or IP addresses after a restriction has been applied.
+- Attempting to exploit, disrupt, compromise, or damage the API or its infrastructure.
 
-**LiriQo will not accept or process requests to appeal, reverse, reconsider, whitelist, unblock, or remove an IP address from the blacklist under this policy.** This includes requests submitted through GitHub Issues, discussions, email, social media, or other support channels.
+The Operator may consider the nature, frequency, intent, and operational impact of the activity when deciding whether permanent IP blocking is appropriate. A single accidental missing or invalid header is not, by itself, sufficient grounds for a permanent IP ban under this policy.
 
-This no-appeal rule applies whether the missing or invalid headers resulted from deliberate behavior or an accidental mistake. The following are not exceptions:
+### 8.3. Permanent status and no appeals
 
-- A developer forgot to add one of the headers.
-- An application was outdated or had not been updated.
-- A deployment, configuration, or coding error removed a header.
-- A third-party HTTP library, proxy, gateway, worker, or hosting platform failed to forward a header.
-- The Client owner did not know about the policy or did not read the announcement.
-- A request was generated by a background task, automated job, or another component of the Client.
-- The affected IP address is shared by multiple users or devices.
+A permanent IP ban imposed for serious abuse or deliberate evasion is intended to remain in effect indefinitely and is not an ordinary temporary rate limit.
 
-You are responsible for preparing and testing your integration before the enforcement date. Failure to do so does not create an exception to the policy.
+**LiriQo will not accept or process requests to appeal, reverse, reconsider, whitelist, unblock, or remove an IP address from the blocklist after a permanent IP ban has been imposed under this section.** This applies to requests submitted through GitHub Issues, discussions, email, social media, or other support channels.
+
+The no-appeal rule applies to permanent IP bans for serious abuse or deliberate evasion. It does not convert an ordinary unauthorized/invalid response caused by a missing, mistyped, or malformed header into a permanent IP ban.
 
 ### 8.4. Shared, dynamic, and carrier-grade NAT addresses
 
 An IP address may be shared by many people or devices. This can happen on campus networks, workplaces, public Wi-Fi, mobile carrier networks, carrier-grade NAT (CGNAT), VPN services, and proxy networks.
 
-Because enforcement is IP-based, a permanent block may affect other users or applications that share the same public IP address, even if they did not personally create the non-compliant request. The Operator cannot guarantee that an IP-based block will affect only one individual or one device.
+Because enforcement may be IP-based, a permanent block imposed for serious abuse may affect other users or applications that share the same public IP address, even if they did not personally create the abusive traffic. The Operator cannot guarantee that an IP-based block will affect only one individual or one device.
 
-Before the enforcement date, administrators of shared networks and application operators should ensure that every Client using their network is correctly configured. The possibility of shared-IP impact does not create an exception to the no-appeal policy.
+Operators of shared networks and application owners should monitor traffic generated by their Clients and take reasonable steps to prevent abuse. Shared-IP impact does not create an appeal right for a permanent IP ban imposed under this section.
 
 ### 8.5. Do not attempt to evade a ban
 
-Using another IP address, VPN, proxy, alternate network, or regenerated Client ID to continue activity after a block may be treated as an attempt to evade enforcement and may result in further restrictions. A change in network address is not permission to bypass these Terms.
+Using another IP address, VPN, proxy, alternate network, or regenerated Client ID to continue prohibited activity after a permanent block may be treated as further deliberate evasion and may result in additional restrictions. A change in network address is not permission to bypass these Terms.
 
 ### 8.6. Enforcement for other violations
 
-Violations other than missing mandatory headers may result in one or more measures, depending on their severity and operational impact. These measures may include request rejection, throttling, endpoint restrictions, Client ID restrictions, temporary suspension, or IP blocking. The Operator may act automatically or manually where appropriate to protect the Service.
+Depending on the severity and operational impact of a violation, the Operator may apply one or more measures, including request rejection, throttling, endpoint restrictions, Client ID restrictions, temporary suspension, or permanent IP blocking. The Operator may act automatically or manually where appropriate to protect the Service.
 
 ### 8.7. No guaranteed warning
 
 The Operator is not required to issue an individual warning before applying an automated security or abuse restriction. Public announcements, repository documentation, and these Terms are the notice of the policy. You are responsible for monitoring official LiriQo announcements and keeping your integration compliant.
-
 ## 9. Lyrics, Metadata, Attribution, and Third-Party Rights
 
 9.1. LiriQo may retrieve, aggregate, normalize, parse, or return lyrics and related information from independent third-party sources. Data availability and format support may vary by track, provider, region, time, and upstream service conditions.
@@ -339,9 +341,9 @@ You remain responsible for requests generated by your application even when thos
 
 14.1. The Operator may restrict or terminate access to protect the Service, its infrastructure, upstream providers, other users, or compliance with applicable law.
 
-14.2. The mandatory-header IP-ban policy in Section 8 is a specific rule and takes priority over any general description of temporary restrictions elsewhere in these Terms.
+14.2. Missing or invalid mandatory headers are handled as unauthorized or invalid requests under Section 8. Permanent IP bans remain reserved for serious abuse or deliberate evasion as described in that section.
 
-14.3. Ending your use of the Service does not reverse a block that has already been applied. A permanent IP block remains subject to the no-appeal and no-removal policy described above.
+14.3. Ending your use of the Service does not reverse a permanent IP block imposed for serious abuse or deliberate evasion. Such bans remain subject to the no-appeal and no-removal policy described above.
 
 14.4. The Operator is not required to maintain access for a particular Client, developer, organization, source IP address, or use case.
 
@@ -403,7 +405,7 @@ For general technical questions, documentation corrections, and bug reports, use
 - **API base URL:** <https://api.liriqo-alfarrizi.my.id/v1>
 - **Official status page:** <https://status.liriqo-alfarrizi.my.id/>
 
-These channels are for legitimate technical communication. They are **not** a way to submit an appeal, request an exception, or ask for removal of a permanent IP ban imposed under Section 8. Such requests will not be accepted or processed.
+These channels are for legitimate technical communication. They are **not** a way to submit an appeal, request an exception, or ask for removal of a permanent IP ban imposed for serious abuse or deliberate evasion under Section 8. Such requests will not be accepted or processed.
 
 ---
 
@@ -414,9 +416,74 @@ By accessing or using the LiriQo Public Lyrics API, you acknowledge that:
 1. You have read and understood these Terms of Service.
 2. You are responsible for the requests sent by your Client and the systems operating on your behalf.
 3. Starting **January 7, 2027**, every API request must include both a valid `User-Agent` and a valid `X-Client-ID`.
-4. A detected request that fails the mandatory-header requirement may result in an **automatic, permanent IP ban**.
-5. **No appeal, unban, reconsideration, or IP-blacklist removal request will be accepted**, regardless of whether the violation was intentional or accidental.
+4. Requests with missing, empty, or invalid mandatory headers may be rejected as unauthorized or invalid. Such a header error alone does not automatically result in a permanent IP ban.
+5. Permanent IP bans remain available for serious abuse or deliberate evasion of Service protections. **No appeal, unban, reconsideration, or blacklist-removal request will be accepted for a permanent IP ban.**
 
 **If you cannot or do not agree to these requirements, do not use the LiriQo API.**
 
 © 2026 LiriQo / AlFarrizi-Studio. All rights reserved where applicable.
+
+
+# Appendix A — Mandatory Client Identification Policy Notice
+
+This appendix summarizes the client-identification requirements and enforcement approach for developers and API consumers. It must be read together with Sections 3, 4, 6, and 8 of these Terms.
+
+## Mandatory Client Headers — Effective January 7, 2027
+
+Starting **January 7, 2027**, all clients and applications accessing the **LiriQo API** must include both of the following HTTP headers in every API request.
+
+### 🔐 Mandatory HTTP Headers
+
+| Header | Requirement |
+| --- | --- |
+| `User-Agent` | Must truthfully identify the application or client making the request. |
+| `X-Client-ID` | Must provide a non-empty, unique, and stable client identifier. |
+
+**Example request:**
+
+```http
+GET /v1/health HTTP/1.1
+Host: api.liriqo-alfarrizi.my.id
+User-Agent: YourApp/1.0.0
+X-Client-ID: your-unique-client-id
+```
+
+**cURL implementation reference:**
+
+```sh
+curl "https://api.liriqo-alfarrizi.my.id/v1/health" \
+  -H "User-Agent: YourApp/1.0.0" \
+  -H "X-Client-ID: your-unique-client-id"
+```
+
+### Important Implementation Notes
+
+- Both headers must reach the LiriQo API in every request.
+- `User-Agent` must truthfully identify your application or client.
+- `X-Client-ID` must remain stable for the relevant client installation or integration.
+- Do not generate a random `X-Client-ID` for every request.
+- Do not use another application's identity or rotate identifiers to evade restrictions.
+- Ensure that proxies, gateways, workers, and backend services preserve the required headers when forwarding requests.
+
+A browser normally supplies its own `User-Agent` header, and browser JavaScript generally cannot override it. Browser-based clients must retain the browser-generated header and send `X-Client-ID`; server-side clients should explicitly set both headers.
+
+### 🚫 Unauthorized Requests and Permanent IP Blocking
+
+These are separate enforcement outcomes:
+
+1. **Missing or invalid headers:** Requests missing either mandatory header, containing an empty value, or failing basic validation may be rejected as **unauthorized or invalid requests**. Correct the client configuration and send a properly formed request. A missing header, accidental typo, or configuration mistake alone does not automatically result in a permanent IP ban.
+2. **Serious abuse or deliberate evasion:** Permanent IP blocking remains available for serious or repeated abuse, including spambot activity, request flooding, malicious automated traffic, deliberate bypass of rate limits or access restrictions, and attempts to evade LiriQo's protective controls.
+
+Permanent IP bans imposed for serious abuse or deliberate evasion are final. **No IP unban, appeal, reconsideration, or blacklist-removal request will be accepted.** This no-appeal rule applies to permanent IP bans; it does not apply to ordinary unauthorized/invalid request responses caused by header mistakes.
+
+### 📢 Action Required for All API Consumers
+
+All developers, application maintainers, third-party integrations, and API consumers should update and test their implementations before **January 7, 2027**. Both headers must reach the LiriQo API on every request, including requests made by background jobs, retries, scheduled tasks, proxies, and other intermediate services.
+
+Thank you for your cooperation and continued support of **LiriQo**.
+
+**— LiriQo Development Team**
+
+- **Official API:** <https://api.liriqo-alfarrizi.my.id/v1>
+- **Repository:** <https://github.com/AlFarrizi-Studio/LiriQo>
+- **Releases and announcements:** <https://github.com/AlFarrizi-Studio/LiriQo/releases>
