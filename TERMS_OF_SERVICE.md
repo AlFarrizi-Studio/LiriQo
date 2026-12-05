@@ -11,14 +11,6 @@ These Terms of Service (the **"Terms"**) explain the conditions under which you 
 
 Please read these Terms before integrating or continuing to use the API. By accessing or using the Service, you acknowledge that you have read and agree to these Terms, to the extent permitted by applicable law. **If you do not agree, you must stop using the Service.**
 
-> [!IMPORTANT]
-> **Mandatory client headers — January 7, 2027**
->
-> From **January 7, 2027**, every API request must include both a valid `User-Agent` and a valid `X-Client-ID` header. Requests with missing, empty, or invalid required headers may be rejected as **unauthorized or invalid requests**. A missing or incorrectly typed header alone does **not** automatically result in a permanent IP ban.
->
-> Permanent IP bans remain available for serious abuse, such as spambot activity, request flooding, malicious traffic, or deliberate attempts to bypass Service protections. Permanent IP bans are final and are not eligible for appeal, unban, reconsideration, or blacklist removal.
-
----
 
 ## 1. Definitions
 
@@ -395,17 +387,13 @@ To the extent permitted by applicable law, you are responsible for claims, losse
 
 19.6. **Applicable law.** You must comply with the laws and regulations applicable to your use of the Service. Nothing in these Terms is intended to remove protections that cannot be waived under applicable law.
 
-## 20. Questions, Technical Support, and Official Links
+## 20. Notices and Technical Inquiries
 
-For general technical questions, documentation corrections, and bug reports, use the official project resources:
+For technical questions, documentation corrections, or notices concerning these Terms, use the official LiriQo GitHub Issues page:
 
-- **GitHub repository:** <https://github.com/AlFarrizi-Studio/LiriQo>
 - **GitHub Issues:** <https://github.com/AlFarrizi-Studio/LiriQo/issues>
-- **GitHub Releases:** <https://github.com/AlFarrizi-Studio/LiriQo/releases>
-- **API base URL:** <https://api.liriqo-alfarrizi.my.id/v1>
-- **Official status page:** <https://status.liriqo-alfarrizi.my.id/>
 
-These channels are for legitimate technical communication. They are **not** a way to submit an appeal, request an exception, or ask for removal of a permanent IP ban imposed for serious abuse or deliberate evasion under Section 8. Such requests will not be accepted or processed.
+This channel is for legitimate technical communication and notices. It is **not** a way to submit an appeal, request an exception, or ask for removal of a permanent IP ban imposed for serious abuse or deliberate evasion under Section 8. Such requests will not be accepted or processed.
 
 ---
 
@@ -422,68 +410,3 @@ By accessing or using the LiriQo Public Lyrics API, you acknowledge that:
 **If you cannot or do not agree to these requirements, do not use the LiriQo API.**
 
 © 2026 LiriQo / AlFarrizi-Studio. All rights reserved where applicable.
-
-
-# Appendix A — Mandatory Client Identification Policy Notice
-
-This appendix summarizes the client-identification requirements and enforcement approach for developers and API consumers. It must be read together with Sections 3, 4, 6, and 8 of these Terms.
-
-## Mandatory Client Headers — Effective January 7, 2027
-
-Starting **January 7, 2027**, all clients and applications accessing the **LiriQo API** must include both of the following HTTP headers in every API request.
-
-### 🔐 Mandatory HTTP Headers
-
-| Header | Requirement |
-| --- | --- |
-| `User-Agent` | Must truthfully identify the application or client making the request. |
-| `X-Client-ID` | Must provide a non-empty, unique, and stable client identifier. |
-
-**Example request:**
-
-```http
-GET /v1/health HTTP/1.1
-Host: api.liriqo-alfarrizi.my.id
-User-Agent: YourApp/1.0.0
-X-Client-ID: your-unique-client-id
-```
-
-**cURL implementation reference:**
-
-```sh
-curl "https://api.liriqo-alfarrizi.my.id/v1/health" \
-  -H "User-Agent: YourApp/1.0.0" \
-  -H "X-Client-ID: your-unique-client-id"
-```
-
-### Important Implementation Notes
-
-- Both headers must reach the LiriQo API in every request.
-- `User-Agent` must truthfully identify your application or client.
-- `X-Client-ID` must remain stable for the relevant client installation or integration.
-- Do not generate a random `X-Client-ID` for every request.
-- Do not use another application's identity or rotate identifiers to evade restrictions.
-- Ensure that proxies, gateways, workers, and backend services preserve the required headers when forwarding requests.
-
-A browser normally supplies its own `User-Agent` header, and browser JavaScript generally cannot override it. Browser-based clients must retain the browser-generated header and send `X-Client-ID`; server-side clients should explicitly set both headers.
-
-### 🚫 Unauthorized Requests and Permanent IP Blocking
-
-These are separate enforcement outcomes:
-
-1. **Missing or invalid headers:** Requests missing either mandatory header, containing an empty value, or failing basic validation may be rejected as **unauthorized or invalid requests**. Correct the client configuration and send a properly formed request. A missing header, accidental typo, or configuration mistake alone does not automatically result in a permanent IP ban.
-2. **Serious abuse or deliberate evasion:** Permanent IP blocking remains available for serious or repeated abuse, including spambot activity, request flooding, malicious automated traffic, deliberate bypass of rate limits or access restrictions, and attempts to evade LiriQo's protective controls.
-
-Permanent IP bans imposed for serious abuse or deliberate evasion are final. **No IP unban, appeal, reconsideration, or blacklist-removal request will be accepted.** This no-appeal rule applies to permanent IP bans; it does not apply to ordinary unauthorized/invalid request responses caused by header mistakes.
-
-### 📢 Action Required for All API Consumers
-
-All developers, application maintainers, third-party integrations, and API consumers should update and test their implementations before **January 7, 2027**. Both headers must reach the LiriQo API on every request, including requests made by background jobs, retries, scheduled tasks, proxies, and other intermediate services.
-
-Thank you for your cooperation and continued support of **LiriQo**.
-
-**— LiriQo Development Team**
-
-- **Official API:** <https://api.liriqo-alfarrizi.my.id/v1>
-- **Repository:** <https://github.com/AlFarrizi-Studio/LiriQo>
-- **Releases and announcements:** <https://github.com/AlFarrizi-Studio/LiriQo/releases>
