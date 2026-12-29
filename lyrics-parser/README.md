@@ -157,8 +157,8 @@ Format notes:
 | YTM | `ytm_line` | Normalized line/plain timing, LRC/plain | Line | preserves `lyricsSource` and `upstreamProvider` evidence |
 | Spotify | `spotify` | Normalized line/plain timing, LRC/plain | Line | Color Lyrics line/plain; registry-aware attribution |
 | Deezer | `deezer` | Normalized word/line/plain timing, LRC/plain | Word | native word-by-word rich sync through normalized words |
-| JOOX | `joox` | Normalized line/plain timing, LRC/plain | Line | LRC/plain; optional cookie handled server-side only |
-| TIDAL | `tidal` | Normalized line/plain timing, LRC/plain | Line | subtitles LRC/plain; OAuth handled server-side only |
+| JOOX | `joox` | Normalized line/plain timing, LRC/plain | Line | LRC/plain; optional account session handled server-side only |
+| TIDAL | `tidal` | Normalized line/plain timing, LRC/plain | Line | subtitles LRC/plain; optional account session handled server-side only |
 | Bugs Music | `bugs_music` | Normalized line/plain timing, LRC/plain | Line | synced and plain availability |
 | Gaana | `gaana` | Normalized plain | Plain | plain lyrics only |
 

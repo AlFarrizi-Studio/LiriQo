@@ -268,7 +268,7 @@ Use embedded `timed[].words` first, with top-level `words[line.id]` as a compati
 
 ## 🎼 Providers
 
-LiriQo integrates **17 lyric providers**: ten core integrations plus six new direct providers (Spotify, Deezer, JOOX, TIDAL, Bugs Music, Gaana) and feature-gated Musixmatch RichSync. LyricFind and Musixmatch can also appear as attributed lyric sources through YouTube Music.
+LiriQo integrates **17 lyric providers**: ten core integrations plus six new direct providers (Spotify, Deezer, JOOX, TIDAL, Bugs Music, Gaana) and a feature-gated direct Musixmatch provider. LyricFind and Musixmatch can also appear as attributed lyric sources through YouTube Music.
 
 | Provider | `provider` ID | Available lyric types | Notes |
 | --- | --- | --- | --- |
@@ -282,13 +282,13 @@ LiriQo integrates **17 lyric providers**: ten core integrations plus six new dir
 | 🎧 **QQ Music** | `qq_portato` | `word`, `line`, `plain` | QRC word timing (primary WebAPI base64 LRC path, no 3DES) + translation/romanization where available. |
 | 📚 **LRCLib** | `lrclib` | `line`, `plain` | LRC synced lyrics and plain text; no native word timing. |
 | ▶️ **YouTube Music** | `ytm_line` | `line`, `plain` | Synced or plain lyrics with upstream source attribution (LyricFind / Musixmatch) where available. |
-| **Spotify** | `spotify` | `line`, `plain` | Native Color Lyrics; automatic anonymous web-player token; account-only Color Lyrics via optional `SPOTIFY_SP_DC` cookie. |
-| **Deezer** | `deezer` | `word`, `line`, `plain` | Native word-by-word rich sync via anonymous JWT (optional `DEEZER_ARL` cookie). |
-| **JOOX** | `joox` | `line`, `plain` | Native LRC and plain lyrics; no cookie required (optional `JOOX_COOKIE`). |
-| **TIDAL** | `tidal` | `line`, `plain` | Native `subtitles` LRC and plain lyrics; OAuth2 device flow with rotating refresh token stored privately. |
-| **Bugs Music** | `bugs_music` | `line`, `plain` | Native synced `/T/` lyrics with plain `/N/` fallback. |
-| **Gaana** | `gaana` | `plain` | Plain lyrics parsed from apiv2 HTML paragraphs. |
-| **Musixmatch RichSync** | `musixmatch_richsync` | `word`, `phrase`, `line`, `plain` | Native RichSync timing via macro API; feature-gated by `ENABLE_MUSIXMATCH_RICHSYNC` and `MUSIXMATCH_APP_ID` (disabled by default). |
+| 🟢 **Spotify** | `spotify` | `line`, `plain` | Native Color Lyrics with line and plain output; automatic access with optional private account-session support. |
+| 💜 **Deezer** | `deezer` | `word`, `line`, `plain` | Native word-by-word rich sync, line and plain lyrics; automatic access with optional private account-session support. |
+| 📻 **JOOX** | `joox` | `line`, `plain` | Native LRC and plain lyrics; no account required, with optional private session support. |
+| 🌊 **TIDAL** | `tidal` | `line`, `plain` | Native `subtitles` LRC and plain lyrics; OAuth2 device authorization with private server-side session storage. |
+| 🐞 **Bugs Music** | `bugs_music` | `line`, `plain` | Native synced `/T/` lyrics with plain `/N/` fallback. |
+| 🎼 **Gaana** | `gaana` | `plain` | Plain lyrics parsed from apiv2 HTML paragraphs. |
+| 🎤 **Musixmatch** | `musixmatch_richsync` | `word`, `phrase`, `line`, `plain` | Native word/phrase timing via macro API; feature-gated and disabled by default. |
 
 > [!IMPORTANT]
 > **Supported formats are not guaranteed for every song.** Results depend on music catalog matching and source availability. Always check `syncLevel` and confirm that timing data is usable before enabling synchronized highlighting.
