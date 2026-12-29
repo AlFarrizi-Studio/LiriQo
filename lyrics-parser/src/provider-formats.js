@@ -289,6 +289,12 @@ const PROVIDER_NAMES = {
   ytm_line: "YouTube Music",
   ytm: "YouTube Music",
   petitlyrics: "PetitLyrics",
+  spotify: "Spotify",
+  deezer: "Deezer",
+  joox: "JOOX",
+  tidal: "TIDAL",
+  bugs_music: "Bugs Music",
+  gaana: "Gaana",
 };
 
 function metadataString(value) {

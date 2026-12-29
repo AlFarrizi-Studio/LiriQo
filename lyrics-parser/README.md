@@ -1,6 +1,6 @@
-# LiriQo Lyrics Parser 1.2.0
+# LiriQo Lyrics Parser 1.2.1
 
-Client-side adapter for the current LiriQo API (`v1.5.1`+). It converts provider payloads into Better-Lyrics-compatible objects. **This package is not the provider backend**: it does not retrieve Musixmatch tokens, decrypt encrypted QRC/KRC/LRCX/MRC blobs, or fetch provider endpoints directly.
+Client-side adapter for the current LiriQo API (`v1.6.0`+). It converts provider payloads into Better-Lyrics-compatible objects. **This package is not the provider backend**: it does not retrieve Musixmatch tokens, decrypt encrypted QRC/KRC/LRCX/MRC blobs, or fetch provider endpoints directly.
 
 ## Requirements
 
@@ -155,15 +155,21 @@ Format notes:
 | QQ Music | `qq_portato` | Decrypted QRC, normalized words/lines, plain | Word | QRC singer/metadata support |
 | LRCLib | `lrclib` | Line timing/LRC and plain | Line | no invented word timing; legacy `lrclib_wordsync` tracks are ignored (derived timing is never native) |
 | YTM | `ytm_line` | Normalized line/plain timing, LRC/plain | Line | preserves `lyricsSource` and `upstreamProvider` evidence |
+| Spotify | `spotify` | Normalized line/plain timing, LRC/plain | Line | Color Lyrics line/plain; registry-aware attribution |
+| Deezer | `deezer` | Normalized word/line/plain timing, LRC/plain | Word | native word-by-word rich sync through normalized words |
+| JOOX | `joox` | Normalized line/plain timing, LRC/plain | Line | LRC/plain; optional cookie handled server-side only |
+| TIDAL | `tidal` | Normalized line/plain timing, LRC/plain | Line | subtitles LRC/plain; OAuth handled server-side only |
+| Bugs Music | `bugs_music` | Normalized line/plain timing, LRC/plain | Line | synced and plain availability |
+| Gaana | `gaana` | Normalized plain | Plain | plain lyrics only |
 
 `lrclib_wordsync` (derived proportional timing) has **no alias and no rich route** in this parser.
 
-### Selection order (v1.2.0)
+### Selection order (v1.2.1)
 
 1. **Evidence-based sync quality first**: a track whose parsed lines carry validated native granular units (word/syllable/character) beats a track with only line timing or an invalid `words[]` claim — provider priority never overrides real evidence.
 2. **Canonical provider priority** from the registry (mirrors the production scheduler):
-   - Rich (Jagorawi-capable): Apple Music → Musixmatch → Unison → NetEase → PetitLyrics → KuGou → Kuwo → Migu → QQ Music.
-   - Line/plain slots: Apple Music → LRCLib → Unison → NetEase → KuGou → Kuwo → Migu → QQ Music → YTM (+ PetitLyrics, Musixmatch for plain).
+   - Rich (Jagorawi-capable): Apple Music → Musixmatch → Unison → NetEase → PetitLyrics → KuGou → Kuwo → Migu → QQ Music → Deezer.
+   - Line/plain slots: Apple Music → LRCLib → Unison → NetEase → KuGou → Kuwo → Migu → QQ Music → YTM → Deezer → Spotify → JOOX → TIDAL → Bugs Music (+ PetitLyrics, Musixmatch, Gaana for plain).
 3. **Stable tie-break** on the server's response order.
 
 Unknown providers rank after every known provider of equal claim strength; they can still win the tier race (native word from an unknown provider beats line timing from Apple Music). Each track tries its usable representations: TTML, decrypted QRC, raw YRC/KRC/LRCX/MRC/WSY/richsync, normalized native timing, then LRC. A failed raw representation never prevents that same track's normalized fallback. The `richsynced` slot requires actual validated word parts rather than trusting a `Jagorawi` label. Duration mismatch checks also apply to rich candidates.

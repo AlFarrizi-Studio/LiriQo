@@ -1,5 +1,20 @@
 # Changelog — liriqo-lyrics-parser
 
+## 1.2.1 (2026-12-29)
+
+### Added
+
+- **New provider registry entries**: `spotify`, `deezer`, `joox`, `tidal`,
+  `bugs_music` and `gaana` are now first-class IDs with display names,
+  minimum sync tiers and canonical selection order. Deezer is treated as
+  Jagorawi-capable (native word-by-word), Spotify/JOOX/TIDAL/Bugs Music as
+  Cipali-capable line sync and Gaana as Bocimi plain.
+- **Musixmatch RichSync** remains a canonical provider with `musixmatch` as a
+  compatibility alias, now reflected in the 17-provider roster.
+- New providers parse through the existing provider-agnostic normalized, LRC,
+  plain and word-timing paths without adding any server-side decryption or
+  credential handling to the client package.
+
 ## 1.2.0 (Phase 20 — parser v2, backward-compatible)
 
 ### Added

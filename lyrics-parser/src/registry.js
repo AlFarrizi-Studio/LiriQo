@@ -17,16 +17,17 @@
 
 export const CANONICAL_HIGH_ORDER = [
   "apple_music_liriqo", "musixmatch_richsync", "unison_community", "netease",
-  "petitlyrics", "kugou_legato", "kuwo", "migu", "qq_portato",
+  "petitlyrics", "kugou_legato", "kuwo", "migu", "qq_portato", "deezer",
 ];
 
 export const CANONICAL_TEXT_ORDER = [
   "apple_music_liriqo", "lrclib", "unison_community", "netease", "kugou_legato",
-  "kuwo", "migu", "qq_portato", "ytm_line",
+  "kuwo", "migu", "qq_portato", "ytm_line", "deezer", "spotify", "joox", "tidal",
+  "bugs_music",
 ];
 
 export const CANONICAL_PLAIN_ORDER = [
-  ...CANONICAL_TEXT_ORDER, "petitlyrics", "musixmatch_richsync",
+  ...CANONICAL_TEXT_ORDER, "petitlyrics", "musixmatch_richsync", "gaana",
 ];
 
 /**
@@ -80,6 +81,12 @@ export const PROVIDER_MIN_TIER = {
   qq_portato: 0,
   lrclib: 1,
   ytm_line: 1,
+  spotify: 1,
+  joox: 1,
+  tidal: 1,
+  bugs_music: 1,
+  deezer: 0,
+  gaana: 2,
 };
 
 export const PROVIDER_NAMES = {
@@ -102,4 +109,10 @@ export const PROVIDER_NAMES = {
   ytm_line: "YouTube Music",
   ytm: "YouTube Music",
   petitlyrics: "PetitLyrics",
+  spotify: "Spotify",
+  deezer: "Deezer",
+  joox: "JOOX",
+  tidal: "TIDAL",
+  bugs_music: "Bugs Music",
+  gaana: "Gaana",
 };
