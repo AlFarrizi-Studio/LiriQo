@@ -1,4 +1,14 @@
-# Changelog — liriqo-lyrics-parser
+# Changelog - liriqo-lyrics-parser
+
+## 1.2.2 (2026-12-31)
+
+### Changed
+
+- **Provider roster updated to 19 providers**: removed `bugs_music` and
+  `gaana`; added `soda_music` (Soda Music, native word → Jagorawi tier),
+  `jiosaavn` (JioSaavn, line), `genius` (Genius, plain) and `megalobiz`
+  (Megalobiz, line) with display names, minimum sync tiers, canonical order
+  entries and attribution support.
 
 ## 1.2.1 (2026-12-29)
 

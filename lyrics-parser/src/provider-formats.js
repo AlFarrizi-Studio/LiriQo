@@ -293,8 +293,10 @@ const PROVIDER_NAMES = {
   deezer: "Deezer",
   joox: "JOOX",
   tidal: "TIDAL",
-  bugs_music: "Bugs Music",
-  gaana: "Gaana",
+  soda_music: "Soda Music",
+  jiosaavn: "JioSaavn",
+  genius: "Genius",
+  megalobiz: "Megalobiz",
 };
 
 function metadataString(value) {

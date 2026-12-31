@@ -1,4 +1,4 @@
-# LiriQo Lyrics Parser 1.2.1
+# LiriQo Lyrics Parser 1.2.2
 
 Client-side adapter for the current LiriQo API (`v1.6.0`+). It converts provider payloads into Better-Lyrics-compatible objects. **This package is not the provider backend**: it does not retrieve Musixmatch tokens, decrypt encrypted QRC/KRC/LRCX/MRC blobs, or fetch provider endpoints directly.
 
@@ -159,17 +159,19 @@ Format notes:
 | Deezer | `deezer` | Normalized word/line/plain timing, LRC/plain | Word | native word-by-word rich sync through normalized words |
 | JOOX | `joox` | Normalized line/plain timing, LRC/plain | Line | LRC/plain; optional account session handled server-side only |
 | TIDAL | `tidal` | Normalized line/plain timing, LRC/plain | Line | subtitles LRC/plain; optional account session handled server-side only |
-| Bugs Music | `bugs_music` | Normalized line/plain timing, LRC/plain | Line | synced and plain availability |
-| Gaana | `gaana` | Normalized plain | Plain | plain lyrics only |
+| Soda Music | `soda_music` | Normalized word/line/plain timing, LRC/plain | Word | native YRC/KRC word timing through normalized words |
+| JioSaavn | `jiosaavn` | Normalized line/plain timing, LRC/plain | Line | synced lyrics and plain fallback |
+| Genius | `genius` | Normalized plain | Plain | plain lyrics only |
+| Megalobiz | `megalobiz` | Normalized line/plain timing, LRC/plain | Line | real LRC timestamps when available, plain otherwise |
 
 `lrclib_wordsync` (derived proportional timing) has **no alias and no rich route** in this parser.
 
-### Selection order (v1.2.1)
+### Selection order (v1.2.2)
 
 1. **Evidence-based sync quality first**: a track whose parsed lines carry validated native granular units (word/syllable/character) beats a track with only line timing or an invalid `words[]` claim — provider priority never overrides real evidence.
 2. **Canonical provider priority** from the registry (mirrors the production scheduler):
-   - Rich (Jagorawi-capable): Apple Music → Musixmatch → Unison → NetEase → PetitLyrics → KuGou → Kuwo → Migu → QQ Music → Deezer.
-   - Line/plain slots: Apple Music → LRCLib → Unison → NetEase → KuGou → Kuwo → Migu → QQ Music → YTM → Deezer → Spotify → JOOX → TIDAL → Bugs Music (+ PetitLyrics, Musixmatch, Gaana for plain).
+   - Rich (Jagorawi-capable): Apple Music → Musixmatch → Unison → NetEase → PetitLyrics → KuGou → Kuwo → Migu → QQ Music → Deezer → Soda Music.
+   - Line/plain slots: Apple Music → LRCLib → Unison → NetEase → KuGou → Kuwo → Migu → QQ Music → YTM → Deezer → Spotify → JOOX → TIDAL → Soda Music → JioSaavn → Megalobiz (+ PetitLyrics, Musixmatch, Genius for plain).
 3. **Stable tie-break** on the server's response order.
 
 Unknown providers rank after every known provider of equal claim strength; they can still win the tier race (native word from an unknown provider beats line timing from Apple Music). Each track tries its usable representations: TTML, decrypted QRC, raw YRC/KRC/LRCX/MRC/WSY/richsync, normalized native timing, then LRC. A failed raw representation never prevents that same track's normalized fallback. The `richsynced` slot requires actual validated word parts rather than trusting a `Jagorawi` label. Duration mismatch checks also apply to rich candidates.

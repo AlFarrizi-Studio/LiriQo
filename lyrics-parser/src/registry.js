@@ -8,26 +8,28 @@
  *
  *   HIGH (Jagorawi-capable, native word/syllable/character):
  *     apple_music_liriqo, musixmatch_richsync, unison_community, netease,
- *     petitlyrics, kugou_legato, kuwo, migu, qq_portato
+ *     petitlyrics, kugou_legato, kuwo, migu, qq_portato, deezer, soda_music
  *   TEXT (line-sync eligible):
  *     apple_music_liriqo, lrclib, unison_community, netease, kugou_legato,
- *     kuwo, migu, qq_portato, ytm_line
- *   PLAIN: TEXT order + petitlyrics + musixmatch_richsync
+ *     kuwo, migu, qq_portato, ytm_line, deezer, spotify, joox, tidal,
+ *     soda_music, jiosaavn, megalobiz
+ *   PLAIN: TEXT order + petitlyrics + musixmatch_richsync + genius
  */
 
 export const CANONICAL_HIGH_ORDER = [
   "apple_music_liriqo", "musixmatch_richsync", "unison_community", "netease",
   "petitlyrics", "kugou_legato", "kuwo", "migu", "qq_portato", "deezer",
+  "soda_music",
 ];
 
 export const CANONICAL_TEXT_ORDER = [
   "apple_music_liriqo", "lrclib", "unison_community", "netease", "kugou_legato",
   "kuwo", "migu", "qq_portato", "ytm_line", "deezer", "spotify", "joox", "tidal",
-  "bugs_music",
+  "soda_music", "jiosaavn", "megalobiz",
 ];
 
 export const CANONICAL_PLAIN_ORDER = [
-  ...CANONICAL_TEXT_ORDER, "petitlyrics", "musixmatch_richsync", "gaana",
+  ...CANONICAL_TEXT_ORDER, "petitlyrics", "musixmatch_richsync", "genius",
 ];
 
 /**
@@ -84,9 +86,11 @@ export const PROVIDER_MIN_TIER = {
   spotify: 1,
   joox: 1,
   tidal: 1,
-  bugs_music: 1,
   deezer: 0,
-  gaana: 2,
+  soda_music: 0,
+  jiosaavn: 1,
+  genius: 2,
+  megalobiz: 1,
 };
 
 export const PROVIDER_NAMES = {
@@ -113,6 +117,8 @@ export const PROVIDER_NAMES = {
   deezer: "Deezer",
   joox: "JOOX",
   tidal: "TIDAL",
-  bugs_music: "Bugs Music",
-  gaana: "Gaana",
+  soda_music: "Soda Music",
+  jiosaavn: "JioSaavn",
+  genius: "Genius",
+  megalobiz: "Megalobiz",
 };
