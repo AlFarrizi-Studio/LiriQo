@@ -3,7 +3,7 @@ import { parseTTML } from "./ttml.js";
 import { parseQrc } from "./qrc.js";
 import { parseLrcLyrics, parsePlain, stripLrcTimestamps } from "./lrc.js";
 import { attachTranslations } from "./translations.js";
-import { createResult, isNonEmptyString } from "./util.js";
+import { createResult, isNonEmptyString, clampBetterLyricsLeadLines } from "./util.js";
 import { parseYrc, parseMusixmatchRichsync, normalizedTrackToLyrics, getTrackAttribution } from "./provider-formats.js";
 import { parseKuwoLrcx } from "./kuwo.js";
 import { parseMiguMrc } from "./migu.js";
@@ -82,6 +82,7 @@ function parseTrack(track, options) {
 }
 
 function resultFor(track, parsed, cacheAllowed = true) {
+  clampBetterLyricsLeadLines(parsed.lyrics);
   const attribution = getTrackAttribution(track);
   const result = { ...createResult(parsed.lyrics, { language: parsed.language ?? null,
     songwriters: parsed.songwriters ?? null, cacheAllowed }), ...attribution };

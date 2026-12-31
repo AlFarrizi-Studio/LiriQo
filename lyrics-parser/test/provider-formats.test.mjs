@@ -157,10 +157,10 @@ test("normalizer preserves explicit flags and agents and does not call cue-only 
   assert.equal(parsed.isWordSynced, false);
 });
 
-test("instrumental gaps use actual ends including overlapping lines and optional duration", () => {
+test("overlapping lines clamp to the next start before instrumental gaps are measured", () => {
   const parsed = normalizedTrackToLyrics({ timed: [line("Long", 0, 10000), line("Overlap", 1000, 2000), line("Next", 13000, 14000)] }, { durationMs: 18000, instrumentalGapMs: 2000 });
-  assert.deepEqual(parsed.lyrics.filter((entry) => entry.isInstrumental).map((entry) => [entry.startTimeMs, entry.durationMs]), [[10000, 3000], [14000, 4000]]);
-  assert.equal(parsed.lyrics[0].durationMs, 10000);
+  assert.deepEqual(parsed.lyrics.filter((entry) => entry.isInstrumental).map((entry) => [entry.startTimeMs, entry.durationMs]), [[2000, 11000], [14000, 4000]]);
+  assert.equal(parsed.lyrics[0].durationMs, 1000);
   assert.equal(parsed.lyrics[1].durationMs, 1000);
   assert.ok(parsed.lyrics.every((entry) => !Object.hasOwn(entry, "parts")));
   const disabled = normalizedTrackToLyrics({ timed: [line("Later", 9000, 10000)] }, { durationMs: Infinity, instrumentalGapMs: Infinity });

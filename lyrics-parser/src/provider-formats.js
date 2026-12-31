@@ -1,5 +1,6 @@
 import { canonicalProvider } from "./registry.js";
 import { attachTranslations } from "./translations.js";
+import { clampTimedLeadLines } from "./util.js";
 
 const CREDIT_LABELS = new Set([
   "词", "作词", "曲", "作曲", "词曲", "编曲", "和声", "合声", "混音", "吉他", "制作人", "演唱", "原唱", "翻唱",
@@ -94,7 +95,7 @@ export function parseYrc(raw) {
     if (invalid || !text.trim() || isJunkLine(text) || !words.some((word) => word.text.trim() && word.end > word.start)) continue;
     timed.push(lyricLine(text, start, end, timed.length, words));
   }
-  return sortLines(timed);
+  return clampTimedLeadLines(sortLines(timed));
 }
 
 export function parseMusixmatchRichsync(raw) {
@@ -191,9 +192,15 @@ export function normalizedTrackToLyrics(track, { durationMs, instrumentalGapMs =
   const input = track && typeof track === "object" ? track : {};
   const topWords = Array.isArray(input.words) || (input.words && typeof input.words === "object") ? input.words : [];
   const allowWords = input.nativeWordTiming !== false && input.provider !== "lrclib";
+  const timed = (Array.isArray(input.timed) ? input.timed : []).map((line) => (
+    line && typeof line === "object"
+      ? { ...line, words: Array.isArray(line.words) ? line.words.map((word) => (word && typeof word === "object" ? { ...word } : word)) : line.words }
+      : line
+  ));
+  clampTimedLeadLines(timed);
   const lyrics = [];
   let granularities = [];
-  for (const [index, line] of (Array.isArray(input.timed) ? input.timed : []).entries()) {
+  for (const [index, line] of timed.entries()) {
     if (!line || typeof line.text !== "string" || !line.text.trim() || !validTime(line.start) || !validTime(line.end) || line.end <= line.start) continue;
     const lineId = validTime(line.id) ? line.id : index;
     const parts = allowWords ? nativeParts(line.words, line) ?? nativeParts(topWords?.[lineId], line) : null;

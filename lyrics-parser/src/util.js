@@ -129,3 +129,52 @@ export function insertInstrumentalLines(lines, songDurationMs, gapMs = 5000) {
 export function isNonEmptyString(value) {
   return typeof value === "string" && value.length > 0;
 }
+
+/**
+ * Clamp each non-background timed line to the next non-background line start
+ * so line display never overlaps. Background lines run in parallel and are
+ * left untouched. Operates on normalized `{ start, end, words[] }` lines.
+ */
+export function clampTimedLeadLines(timed) {
+  if (!Array.isArray(timed)) return timed;
+  const lead = timed.filter((line) => line && line.isBackground !== true);
+  const starts = [...new Set(lead.map((line) => line.start).filter(Number.isFinite))].sort((a, b) => a - b);
+  for (const line of lead) {
+    if (!Number.isFinite(line.start) || !Number.isFinite(line.end)) continue;
+    const next = starts.find((start) => start > line.start);
+    if (next === undefined || line.end <= next) continue;
+    line.end = next;
+    if (Array.isArray(line.words)) {
+      for (const word of line.words) {
+        if (word && word.start < next && word.end > next) word.end = next;
+      }
+    }
+  }
+  return timed;
+}
+
+/**
+ * Clamp each non-background Better-Lyrics line (`startTimeMs`/`durationMs`)
+ * to the next lead line start, and non-background parts with it. Background
+ * parts and lines keep their parallel timing.
+ */
+export function clampBetterLyricsLeadLines(lyrics) {
+  if (!Array.isArray(lyrics)) return lyrics;
+  const lead = lyrics.filter((line) => line && line.isBackground !== true && !line.isInstrumental && Number.isFinite(line.startTimeMs) && Number.isFinite(line.durationMs));
+  const starts = [...new Set(lead.map((line) => line.startTimeMs))].sort((a, b) => a - b);
+  for (const line of lead) {
+    const end = line.startTimeMs + line.durationMs;
+    const next = starts.find((start) => start > line.startTimeMs);
+    if (next === undefined || end <= next) continue;
+    line.durationMs = next - line.startTimeMs;
+    if (Array.isArray(line.parts)) {
+      for (const part of line.parts) {
+        if (!part || part.isBackground || !Number.isFinite(part.startTimeMs) || !Number.isFinite(part.durationMs)) continue;
+        if (part.startTimeMs < next && part.startTimeMs + part.durationMs > next) {
+          part.durationMs = Math.max(next - part.startTimeMs, 0);
+        }
+      }
+    }
+  }
+  return lyrics;
+}

@@ -12,6 +12,7 @@
  */
 
 import { parseTTMLContent, TTMLParser } from "@braccato/parsers";
+import { clampBetterLyricsLeadLines } from "./util.js";
 
 /**
  * @param {string} ttml raw TTML document
@@ -28,6 +29,7 @@ export function parseTTML(ttml, { durationMs = 0, instrumentalGapMs = 5000 } = {
     instrumentalGapMs,
   });
   if (!lyrics || lyrics.length === 0) return null;
+  clampBetterLyricsLeadLines(lyrics);
   let songwriters = [];
   try {
     songwriters = TTMLParser.metadata(ttml).songwriters ?? [];

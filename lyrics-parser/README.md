@@ -1,6 +1,6 @@
 # LiriQo Lyrics Parser 1.2.2
 
-Client-side adapter for the current LiriQo API (`v1.6.2`+). It converts provider payloads into Better-Lyrics-compatible objects. **This package is not the provider backend**: it does not retrieve Musixmatch tokens, decrypt encrypted QRC/KRC/LRCX/MRC blobs, or fetch provider endpoints directly.
+Client-side adapter for the current LiriQo API (`v1.6.3`+). It converts provider payloads into Better-Lyrics-compatible objects. **This package is not the provider backend**: it does not retrieve Musixmatch tokens, decrypt encrypted QRC/KRC/LRCX/MRC blobs, or fetch provider endpoints directly.
 
 ## Requirements
 
@@ -166,7 +166,7 @@ Format notes:
 
 `lrclib_wordsync` (derived proportional timing) has **no alias and no rich route** in this parser.
 
-### Selection order (v1.2.3)
+### Selection order (v1.2.4)
 
 1. **Evidence-based sync quality first**: a track whose parsed lines carry validated native granular units (word/syllable/character) beats a track with only line timing or an invalid `words[]` claim — provider priority never overrides real evidence.
 2. **Canonical provider priority** from the registry (mirrors the production scheduler):

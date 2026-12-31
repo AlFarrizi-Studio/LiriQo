@@ -1,5 +1,14 @@
 # Changelog - liriqo-lyrics-parser
 
+## 1.2.4 (2026-12-31)
+
+### Fixed
+
+- **Non-overlapping line timing**: lead lines and their non-background parts
+  are clamped to the next lead line start across raw TTML, YRC/KRC, and
+  normalized `timed[]` routes (and every response result). Background vocals
+  and background lines keep their parallel timing, matching LiriQo API v1.6.3.
+
 ## 1.2.3 (2026-12-31)
 
 ### Changed
