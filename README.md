@@ -13,7 +13,7 @@
   <a href="https://status.liriqo-alfarrizi.my.id/"><img alt="Official Status Dashboard" src="https://img.shields.io/badge/Official_Status-Dashboard-16a34a?style=for-the-badge" /></a>
   <a href="https://api.liriqo-alfarrizi.my.id/v1"><img alt="API v1" src="https://img.shields.io/badge/API-v1-0ea5e9?style=for-the-badge" /></a>
   <a href="#providers"><img alt="19 Providers" src="https://img.shields.io/badge/Providers-19-22c55e?style=for-the-badge" /></a>
-  <a href="lyrics-parser/README.md"><img alt="Client Parser 1.2.2" src="https://img.shields.io/badge/Client_Parser-1.2.2-f59e0b?style=for-the-badge" /></a>
+  <a href="lyrics-parser/README.md"><img alt="Client Parser 1.2.3" src="https://img.shields.io/badge/Client_Parser-1.2.3-f59e0b?style=for-the-badge" /></a>
   <a href="TERMS_OF_SERVICE.md"><img alt="Terms of Service" src="https://img.shields.io/badge/Service_Policy-Terms_of_Service-7c3aed?style=for-the-badge" /></a>
 </p>
 <p>

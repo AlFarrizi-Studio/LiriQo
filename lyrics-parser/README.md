@@ -1,6 +1,6 @@
 # LiriQo Lyrics Parser 1.2.2
 
-Client-side adapter for the current LiriQo API (`v1.6.0`+). It converts provider payloads into Better-Lyrics-compatible objects. **This package is not the provider backend**: it does not retrieve Musixmatch tokens, decrypt encrypted QRC/KRC/LRCX/MRC blobs, or fetch provider endpoints directly.
+Client-side adapter for the current LiriQo API (`v1.6.2`+). It converts provider payloads into Better-Lyrics-compatible objects. **This package is not the provider backend**: it does not retrieve Musixmatch tokens, decrypt encrypted QRC/KRC/LRCX/MRC blobs, or fetch provider endpoints directly.
 
 ## Requirements
 
