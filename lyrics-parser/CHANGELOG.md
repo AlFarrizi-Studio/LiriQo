@@ -1,5 +1,15 @@
 # Changelog - liriqo-lyrics-parser
 
+## 1.2.3 (2026-12-31)
+
+### Changed
+
+- **Genius integration note**: backend Genius provider now follows BitChord's
+  scraper behaviour (multi-attempt cleaned queries, best-match candidate
+  scoring with translation/instrumental penalties, and artifact-free lyric
+  extraction that keeps section headers). Parser-side output remains the
+  normalized `genius` plain route.
+
 ## 1.2.2 (2026-12-31)
 
 ### Changed

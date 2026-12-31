@@ -161,12 +161,12 @@ Format notes:
 | TIDAL | `tidal` | Normalized line/plain timing, LRC/plain | Line | subtitles LRC/plain; optional account session handled server-side only |
 | Soda Music | `soda_music` | Normalized word/line/plain timing, LRC/plain | Word | native YRC/KRC word timing through normalized words |
 | JioSaavn | `jiosaavn` | Normalized line/plain timing, LRC/plain | Line | synced lyrics and plain fallback |
-| Genius | `genius` | Normalized plain | Plain | plain lyrics only |
+| Genius | `genius` | Normalized plain | Plain | plain lyrics only; backend uses BitChord-style query cleanup, best-match scoring and artifact-free extraction |
 | Megalobiz | `megalobiz` | Normalized line/plain timing, LRC/plain | Line | real LRC timestamps when available, plain otherwise |
 
 `lrclib_wordsync` (derived proportional timing) has **no alias and no rich route** in this parser.
 
-### Selection order (v1.2.2)
+### Selection order (v1.2.3)
 
 1. **Evidence-based sync quality first**: a track whose parsed lines carry validated native granular units (word/syllable/character) beats a track with only line timing or an invalid `words[]` claim — provider priority never overrides real evidence.
 2. **Canonical provider priority** from the registry (mirrors the production scheduler):

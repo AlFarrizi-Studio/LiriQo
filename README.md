@@ -288,8 +288,8 @@ LiriQo integrates **19 lyric providers**: ten core integrations plus eight newer
 | 🌊 **TIDAL** | `tidal` | `line`, `plain` | Native `subtitles` LRC and plain lyrics; OAuth2 device authorization with private server-side session storage. |
 | 🐞 **Soda Music** | `soda_music` | `word`, `line`, `plain` | Native YRC/KRC word timing with LRC/plain fallback. |
 | 🎼 **JioSaavn** | `jiosaavn` | `line`, `plain` | Native synced lyrics and plain text from JioSaavn. |
-| **Genius** | `genius` | `plain` | Plain lyrics scraped from genius.com. |
-| **Megalobiz** | `megalobiz` | `line`, `plain` | Native LRC timestamps when real timestamps exist, plain otherwise. |
+| 🧠 **Genius** | `genius` | `plain` | Plain lyrics scraped from genius.com with BitChord-style query cleanup, best-match scoring, and artifact-free extraction. |
+| 🌍 **Megalobiz** | `megalobiz` | `line`, `plain` | Native LRC timestamps when real timestamps exist, plain otherwise. |
 | 🎤 **Musixmatch** | `musixmatch_richsync` | `word`, `phrase`, `line`, `plain` | Native word/phrase timing via macro API; feature-gated and disabled by default. |
 
 > [!IMPORTANT]
